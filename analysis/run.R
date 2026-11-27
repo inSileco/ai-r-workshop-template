@@ -8,6 +8,15 @@ download_data(path = "data-raw/occurrences.csv", species_id = 713)
 
 
 # 2. Clean the occurrences
+occurrences <- readr::read_csv(
+  "data-raw/occurrences.csv",
+  col_types = readr::cols(.default = readr::col_character())
+) |>
+  dplyr::mutate(dplyr::across(
+    c(year, month, decimalLatitude, decimalLongitude),
+    as.numeric
+  ))
+cleaned <- clean_occurrences(occurrences)
 
 
 # 3. Analyse
