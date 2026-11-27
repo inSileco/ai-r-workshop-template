@@ -29,6 +29,16 @@ test_that("province codes are written in full", {
   expect_equal(cleaned$state, c("Ontario", "Ontario", "Quebec", "Michigan"))
 })
 
+test_that("the watershed code 00000000 becomes missing", {
+  occurrences <- make_occurrences(
+    key = 1:2,
+    decimalLatitude = 42 + 1:2 / 10,
+    huc8 = c("04050001", "00000000")
+  )
+  cleaned <- clean_occurrences(occurrences)
+  expect_equal(cleaned$huc8, c("04050001", NA))
+})
+
 test_that("excluded statuses are removed and missing statuses are kept", {
   occurrences <- make_occurrences(
     key = 1:3,

@@ -4,7 +4,8 @@
 #' this order:
 #'
 #' 1. Province codes are written in full: `ON` and `ONT` become `Ontario`, and
-#'    `QC` becomes `Quebec`.
+#'    `QC` becomes `Quebec`. The watershed code `00000000`, which means "no
+#'    watershed", becomes missing.
 #' 2. Records whose status is in `exclude_status` are removed. Records with no
 #'    status are kept.
 #' 3. Records outside the bounding box `bbox` are removed.
@@ -50,7 +51,8 @@ clean_occurrences <- function(
         state,
         c("ON", "ONT") ~ "Ontario",
         "QC" ~ "Quebec"
-      )
+      ),
+      huc8 = dplyr::na_if(huc8, "00000000")
     ) |>
     dplyr::filter(!status %in% exclude_status) |>
     dplyr::filter(
