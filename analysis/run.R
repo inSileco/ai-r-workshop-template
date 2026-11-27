@@ -47,13 +47,8 @@ ggplot2::ggsave(
 
 
 # Day 2. Count the HydroBASINS watersheds, so that Canada counts too
-# Temporary: the prepared file is read from the materials repository, next
-# to this project, until it is hosted on the bucket.
-basins_url <- paste0(
-  "file://",
-  normalizePath("../ai-r-workshop/data-prep/output/hydrobasins_lev07_greatlakes.gpkg")
-)
-download_basins(url = basins_url, path = "data-raw/basins.gpkg")
+# Temporary: the prepared watersheds are committed in data-raw/ until they
+# are hosted on the bucket; then download them with download_basins().
 basins <- sf::st_read("data-raw/basins.gpkg", quiet = TRUE)
 assigned <- assign_basins(cleaned, basins)
 spread_basins <- summarise_spread(assigned, unit = "basin")
