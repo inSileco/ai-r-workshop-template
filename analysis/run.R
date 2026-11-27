@@ -20,6 +20,9 @@ cleaned <- clean_occurrences(occurrences)
 
 
 # 3. Analyse
+spread <- summarise_spread(cleaned)
+dir.create("outputs", showWarnings = FALSE)
+readr::write_csv(spread, "outputs/spread.csv")
 
 
 # 4. Plot, and save the figure to outputs/
