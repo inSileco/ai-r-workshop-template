@@ -13,6 +13,7 @@ Imports:
     ggplot2,
     jsonlite,
     maps,
+    mgcv,
     nlme,
     readr,
     sf,

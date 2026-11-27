@@ -70,5 +70,20 @@ ggplot2::ggsave(
 )
 
 
+# Day 2. How fast did the invasion go?
+range <- summarise_range(assigned)
+readr::write_csv(range, "outputs/range.csv")
+speed <- fit_speed(range)
+readr::write_csv(speed, "outputs/speed.csv")
+ggplot2::ggsave(
+  "outputs/speed.png",
+  plot_speed(speed),
+  width = 7,
+  height = 4.5,
+  dpi = 150,
+  bg = "white"
+)
+
+
 # 5. Render the manuscript draft
 quarto::quarto_render("manuscript")
