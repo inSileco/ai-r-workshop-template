@@ -15,6 +15,7 @@ Imports:
     maps,
     nlme,
     readr,
+    sf,
     tidyr
 Suggests:
     devtools,

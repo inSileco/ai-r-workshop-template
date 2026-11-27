@@ -46,5 +46,29 @@ ggplot2::ggsave(
 )
 
 
+# Day 2. Count the HydroBASINS watersheds, so that Canada counts too
+# Temporary: the prepared file is read from the materials repository, next
+# to this project, until it is hosted on the bucket.
+basins_url <- paste0(
+  "file://",
+  normalizePath("../ai-r-workshop/data-prep/output/hydrobasins_lev07_greatlakes.gpkg")
+)
+download_basins(url = basins_url, path = "data-raw/basins.gpkg")
+basins <- sf::st_read("data-raw/basins.gpkg", quiet = TRUE)
+assigned <- assign_basins(cleaned, basins)
+spread_basins <- summarise_spread(assigned, unit = "basin")
+readr::write_csv(spread_basins, "outputs/spread_basins.csv")
+parameters_basins <- fit_spread(spread_basins)
+readr::write_csv(parameters_basins, "outputs/parameters_basins.csv")
+ggplot2::ggsave(
+  "outputs/spread_basins.png",
+  plot_spread(spread_basins, parameters_basins),
+  width = 7,
+  height = 4.5,
+  dpi = 150,
+  bg = "white"
+)
+
+
 # 5. Render the manuscript draft
 quarto::quarto_render("manuscript")
