@@ -23,6 +23,8 @@ cleaned <- clean_occurrences(occurrences)
 spread <- summarise_spread(cleaned)
 dir.create("outputs", showWarnings = FALSE)
 readr::write_csv(spread, "outputs/spread.csv")
+parameters <- fit_spread(spread)
+readr::write_csv(parameters, "outputs/parameters.csv")
 
 
 # 4. Plot, and save the figure to outputs/
