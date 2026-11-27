@@ -4,6 +4,7 @@
 devtools::load_all()
 
 # 1. Download the raw data into data-raw/
+download_data(path = "data-raw/occurrences.csv", species_id = 713)
 
 
 # 2. Clean the occurrences
