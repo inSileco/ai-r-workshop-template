@@ -47,8 +47,6 @@ ggplot2::ggsave(
 
 
 # Day 2. Count the HydroBASINS watersheds, so that Canada counts too
-# Temporary: the prepared watersheds are committed in data-raw/ until they
-# are hosted on the bucket; then download them with download_basins().
 basins <- sf::st_read("data-raw/basins.gpkg", quiet = TRUE)
 assigned <- assign_basins(cleaned, basins)
 spread_basins <- summarise_spread(assigned, unit = "basin")
