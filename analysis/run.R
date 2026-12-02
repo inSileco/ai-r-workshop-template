@@ -46,5 +46,37 @@ ggplot2::ggsave(
 )
 
 
+# Day 2. Count the HydroBASINS watersheds, so that Canada counts too
+basins <- sf::st_read("data-raw/basins.gpkg", quiet = TRUE)
+assigned <- assign_basins(cleaned, basins)
+spread_basins <- summarise_spread(assigned, unit = "basin")
+readr::write_csv(spread_basins, "outputs/spread_basins.csv")
+parameters_basins <- fit_spread(spread_basins)
+readr::write_csv(parameters_basins, "outputs/parameters_basins.csv")
+ggplot2::ggsave(
+  "outputs/spread_basins.png",
+  plot_spread(spread_basins, parameters_basins),
+  width = 7,
+  height = 4.5,
+  dpi = 150,
+  bg = "white"
+)
+
+
+# Day 2. How fast did the invasion go?
+range <- summarise_range(assigned)
+readr::write_csv(range, "outputs/range.csv")
+speed <- fit_speed(range)
+readr::write_csv(speed, "outputs/speed.csv")
+ggplot2::ggsave(
+  "outputs/speed.png",
+  plot_speed(speed),
+  width = 7,
+  height = 4.5,
+  dpi = 150,
+  bg = "white"
+)
+
+
 # 5. Render the manuscript draft
 quarto::quarto_render("manuscript")

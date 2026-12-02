@@ -30,3 +30,11 @@ test_that("the output has the expected columns", {
     c("year", "new_watersheds", "watersheds")
   )
 })
+
+test_that("the watershed column can be chosen", {
+  by_basin <- dplyr::rename(occurrences, basin = huc8)
+  expect_equal(
+    summarise_spread(by_basin, unit = "basin"),
+    summarise_spread(occurrences)
+  )
+})
