@@ -1,13 +1,25 @@
 ---
-title: "Title of the manuscript"
+title: "The spread of the round goby across the watersheds of the Great Lakes"
 author:
   - name: First Last
 bibliography: references.bib
 ---
 
+```{r}
+#| label: setup
+#| include: false
+spread <- readr::read_csv("../outputs/spread.csv", show_col_types = FALSE)
+parameters <- readr::read_csv("../outputs/parameters.csv", show_col_types = FALSE)
+estimate <- stats::setNames(parameters$estimate, parameters$parameter)
+```
+
 ## Introduction
 
-<!-- Written by the instructors. -->
+The round goby (*Neogobius melanostomus*), a fish native to the Black, Caspian, and Azov seas and their tributaries [@nasfactsheet2026], was first found in the Great Lakes in 1990, in the St. Clair River, probably carried there in ships' ballast water [@jude1992].
+Its discoverers expected it to spread throughout the Great Lakes and to affect native bottom-dwelling fishes such as sculpins, darters, and logperch [@jude1992].
+It is now one of the most widespread invasive fishes in the world [@kornis2012].
+
+We ask how fast the round goby spread across the watersheds of the Great Lakes region, and whether its spread has slowed, from the occurrence records of the Nonindigenous Aquatic Species database [@nas2026].
 
 ## Methods
 
@@ -15,11 +27,17 @@ bibliography: references.bib
 
 ## Results
 
-<!-- The figure and the numbers, read from outputs/. -->
+![Number of watersheds where the round goby had been recorded by the end of each year (points), and the fitted logistic curve (line).](../outputs/spread.png){#fig-spread}
 
 ## Discussion
 
-<!-- Written by the instructors. -->
+The round goby reached `r spread$watersheds[1]` watersheds in `r min(spread$year)` and `r max(spread$watersheds)` by `r max(spread$year)` (@fig-spread).
+Its spread was fastest around `r round(estimate[["xmid"]])`, and the fitted curve levels off at about `r round(estimate[["asym"]])` watersheds, close to the number already reached: the spread across these watersheds appears to be nearly complete.
+
+Two limits apply.
+The records are presence-only: a watershed counts as reached the first year someone reported the species there, so the curve reflects where and when people looked as well as where the round goby was.
+And the watersheds are the HUC8 watersheds assigned by the database, which every US record has but many Canadian records lack, most of them in Quebec along the St. Lawrence River: those records are not counted.
+Watersheds defined the same way in both countries would answer the question for the whole region.
 
 ## Use of AI
 
