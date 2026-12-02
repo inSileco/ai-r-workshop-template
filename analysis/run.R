@@ -47,3 +47,4 @@ ggplot2::ggsave(
 
 
 # 5. Render the manuscript draft
+quarto::quarto_render("manuscript")
