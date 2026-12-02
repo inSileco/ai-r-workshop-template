@@ -30,20 +30,21 @@ Everything in `outputs/` and in the manuscript draft comes from `data-raw/` and 
 
 ## Rules
 
-1. The participant commits only code they have read and understood. A confident explanation is not a review.
-2. Raw data is never edited; everything from raw data onward is scripted.
-3. Each change is committed with a message saying what changed and why.
-4. No confidential or sensitive data goes to a hosted model.
-5. AI use is disclosed.
+1. Commit only code you have read and understood. The AI's explanation of its own code is not a review: check the change against the checklist.
+2. Raw data stays as downloaded: code reads it but never changes it.
+3. Commit each change on its own, with a message saying what changed and why.
+4. Never give confidential or sensitive data (personal data, locations of threatened species) to a hosted model such as Claude or ChatGPT.
+5. Disclose AI use in the manuscript and in each commit made with AI.
 
 ## Review checklist
 
-Check every change you propose against this list, and say what you checked.
+Check every change against this list, and say what you checked.
 
 | Check | Example | How to check |
 | --- | --- | --- |
-| Paths | `read.csv("/Users/.../gbif.csv")`, `setwd()` | No absolute paths; everything relative to the project |
-| Rows lost without warning | `filter(year > 2000)` drops missing years; `inner_join()` drops unmatched species; `drop_na()` | Row counts before and after each step |
-| Hard-coded values | Bounding box or threshold inside a function; a count typed in the text | Values are arguments or computed |
+| Paths | `read.csv("/Users/.../gbif.csv")`, `setwd()` | Look for paths starting with `/`, `~` or `C:`, and for `setwd()` |
+| Rows lost or added without warning | `filter(year > 2000)` drops missing years; `inner_join()` drops unmatched species; `drop_na()`; a join on a non-unique key duplicates rows | Count rows before and after each step |
+| Hard-coded values | Bounding box or threshold inside a function; a count typed in the text | Look for numbers inside functions and in the manuscript text |
 | Invented functions or arguments | A function that does not exist in the package; a misnamed argument silently ignored | Run it; read `?function` |
+| Packages | A package that does not exist or is not the one meant; a GitHub package not updated in years; a new package missing from `DESCRIPTION` | Look it up on CRAN or GitHub: it exists, it is the one meant, it is maintained; it is in `DESCRIPTION` |
 | Scope | Asked to fix the figure, it also rewrote cleaning, edited raw data, or added an unlisted package | Read the whole diff |
